@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Learnly</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     AUTH SCREEN
+===================================================== -->
+
+<section class="auth-screen" id="authScreen">
+
+  <div class="auth-container">
+
+    <div class="auth-brand">
+      <span class="brand-mark">L</span>
+      <span>Learnly</span>
+    </div>
+
+    <!-- LOGIN -->
+
+    <div class="auth-panel active" id="loginPanel">
+
+      <span class="eyebrow">WELCOME BACK</span>
+
+      <h1>Continue learning.</h1>
+
+      <p>
+        Sign in to restore your subjects, preferences
+        and learning progress.
+      </p>
+
+      <form id="loginForm">
+
+        <label>
+          Username
+          <input
+            id="loginUsername"
+            type="text"
+            autocomplete="username"
+            placeholder="Enter your username"
+            required
+          >
+        </label>
+
+        <label>
+          Password
+          <input
+            id="loginPassword"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            required
+          >
+        </label>
+
+        <button class="primary-button" type="submit">
+          Sign in
+          <span>→</span>
+        </button>
+
+      </form>
+
+      <div class="auth-links">
+
+        <button onclick="showPanel('register')">
+          Create account
+        </button>
+
+        <button onclick="showPanel('recover')">
+          Forgot username or password?
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- REGISTER -->
+
+    <div class="auth-panel" id="registerPanel">
+
+      <span class="eyebrow">NEW STUDENT</span>
+
+      <h1>Create your account.</h1>
+
+      <p>
+        Your username will belong to your account.
+        Choose something you will remember.
+      </p>
+
+      <form id="registerForm">
+
+        <label>
+          Username
+
+          <input
+            id="registerUsername"
+            type="text"
+            autocomplete="username"
+            minlength="3"
+            maxlength="24"
+            placeholder="e.g. garudan"
+            required
+          >
+        </label>
+
+        <label>
+          Password
+
+          <input
+            id="registerPassword"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            placeholder="At least 8 characters"
+            required
+          >
+        </label>
+
+        <label>
+          Confirm password
+
+          <input
+            id="registerPasswordConfirm"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            placeholder="Enter it again"
+            required
+          >
+        </label>
+
+        <button class="primary-button" type="submit">
+          Create account
+          <span>→</span>
+        </button>
+
+      </form>
+
+      <div class="auth-links">
+
+        <button onclick="showPanel('login')">
+          Already have an account?
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- RECOVERY -->
+
+    <div class="auth-panel" id="recoverPanel">
+
+      <span class="eyebrow">ACCOUNT RECOVERY</span>
+
+      <h1>Recover your account.</h1>
+
+      <p>
+        Enter the backup ID given to you by Learnly.
+      </p>
+
+      <form id="recoverForm">
+
+        <label>
+          Backup ID
+
+          <input
+            id="backupId"
+            type="text"
+            autocomplete="off"
+            placeholder="LNY-XXXX-XXXX"
+            required
+          >
+        </label>
+
+        <label>
+          New password
+
+          <input
+            id="recoveryPassword"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            placeholder="Create a new password"
+            required
+          >
+        </label>
+
+        <button class="primary-button" type="submit">
+          Recover account
+          <span>→</span>
+        </button>
+
+      </form>
+
+      <div
+        class="recovery-result"
+        id="recoveryResult"
+      ></div>
+
+      <div class="auth-links">
+
+        <button onclick="showPanel('login')">
+          Back to login
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     APP
+===================================================== -->
+
+<main class="app" id="app">
+
+  <header class="app-header">
+
+    <a class="brand">
+      <span class="brand-mark">L</span>
+      <span>Learnly</span>
+    </a>
+
+    <div class="header-actions">
+
+      <button
+        class="icon-button"
+        id="themeButton"
+        title="Toggle theme"
+      >
+        ◐
+      </button>
+
+      <button
+        class="user-button"
+        onclick="toggleUserMenu()"
+      >
+        <span id="headerUsername">
+          Student
+        </span>
+        <span>⌄</span>
+      </button>
+
+      <div
+        class="user-menu"
+        id="userMenu"
+      >
+
+        <div class="user-menu-header">
+          <span>ACCOUNT</span>
+          <strong id="menuUsername">
+            Student
+          </strong>
+        </div>
+
+        <button onclick="showBackupId()">
+          View backup ID
+        </button>
+
+        <button onclick="openCustomization()">
+          Customize experience
+        </button>
+
+        <button onclick="logout()">
+          Sign out
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- DASHBOARD -->
+
+  <section class="dashboard">
+
+    <div class="dashboard-intro">
+
+      <div>
+
+        <span class="eyebrow">
+          YOUR LEARNING SPACE
+        </span>
+
+        <h1 id="welcomeTitle">
+          Welcome back.
+        </h1>
+
+        <p id="welcomeDescription">
+          Your learning experience is ready.
+        </p>
+
+      </div>
+
+      <button
+        class="secondary-button"
+        onclick="openCustomization()"
+      >
+        Customize
+      </button>
+
+    </div>
+
+
+    <!-- SUBJECTS -->
+
+    <section class="section">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">
+            SUBJECTS
+          </span>
+
+          <h2>
+            Keep learning
+          </h2>
+        </div>
+
+        <button
+          class="text-button"
+          onclick="openSubjectModal()"
+        >
+          + Add subject
+        </button>
+
+      </div>
+
+      <div
+        class="subject-grid"
+        id="subjectGrid"
+      ></div>
+
+    </section>
+
+
+    <!-- LESSON -->
+
+    <section class="section">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">
+            RECOMMENDED
+          </span>
+
+          <h2>
+            Your next lesson
+          </h2>
+
+        </div>
+
+      </div>
+
+      <div class="lesson-grid">
+
+        <article class="lesson-card">
+
+          <div class="lesson-meta">
+
+            <span id="lessonTag">
+              Physics
+            </span>
+
+            <span id="lessonDuration">
+              20 min
+            </span>
+
+          </div>
+
+          <h2 id="lessonTitle">
+            Understanding Motion
+          </h2>
+
+          <p id="lessonDescription">
+            Build the foundation before moving
+            into equations.
+          </p>
+
+          <div class="lesson-progress">
+
+            <div class="progress-track">
+              <div
+                id="lessonProgress"
+                class="progress-fill"
+              ></div>
+            </div>
+
+            <span id="lessonProgressText">
+              0% complete
+            </span>
+
+          </div>
+
+          <button
+            class="primary-button lesson-start"
+            onclick="startLesson()"
+          >
+            Start lesson
+            <span>→</span>
+          </button>
+
+        </article>
+
+
+        <article class="method-card">
+
+          <span class="eyebrow">
+            YOUR LEARNING METHOD
+          </span>
+
+          <div
+            class="method-icon"
+            id="methodIcon"
+          >
+            ◉
+          </div>
+
+          <h3 id="methodTitle">
+            Visual learning
+          </h3>
+
+          <p id="methodDescription">
+            Your lessons adapt to your
+            preferred learning method.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- STATS -->
+
+    <section class="section">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">
+            PROGRESS
+          </span>
+
+          <h2>
+            Your momentum
+          </h2>
+        </div>
+
+      </div>
+
+      <div class="stats-grid">
+
+        <article class="stat">
+          <span>Lessons</span>
+          <strong id="lessonsCompleted">0</strong>
+        </article>
+
+        <article class="stat">
+          <span>Accuracy</span>
+          <strong id="accuracy">0%</strong>
+        </article>
+
+        <article class="stat">
+          <span>Streak</span>
+          <strong id="streak">1</strong>
+        </article>
+
+        <article class="stat">
+          <span>Subjects</span>
+          <strong id="subjectCount">0</strong>
+        </article>
+
+      </div>
+
+    </section>
+
+  </section>
+
+</main>
+
+
+<!-- =====================================================
+     SUBJECT MODAL
+===================================================== -->
+
+<div class="modal" id="subjectModal">
+
+  <div class="modal-card">
+
+    <button
+      class="modal-close"
+      onclick="closeSubjectModal()"
+    >
+      ×
+    </button>
+
+    <span class="eyebrow">
+      SUBJECTS
+    </span>
+
+    <h2>
+      Add a subject
+    </h2>
+
+    <p>
+      Select a +1 subject.
+    </p>
+
+    <div class="subject-options">
+
+      <button onclick="addSubject('Physics')">
+        Physics
+      </button>
+
+      <button onclick="addSubject('Chemistry')">
+        Chemistry
+      </button>
+
+      <button onclick="addSubject('Mathematics')">
+        Mathematics
+      </button>
+
+      <button onclick="addSubject('Computer Science')">
+        Computer Science
+      </button>
+
+      <button onclick="addSubject('Biology')">
+        Biology
+      </button>
+
+      <button onclick="addSubject('English')">
+        English
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     CUSTOMIZATION MODAL
+===================================================== -->
+
+<div class="modal" id="customizationModal">
+
+  <div class="modal-card">
+
+    <button
+      class="modal-close"
+      onclick="closeCustomization()"
+    >
+      ×
+    </button>
+
+    <span class="eyebrow">
+      PERSONALIZATION
+    </span>
+
+    <h2>
+      Customize Learnly
+    </h2>
+
+    <p>
+      Change the way Learnly teaches you.
+    </p>
+
+    <div class="custom-options">
+
+      <div>
+        <strong>Interests</strong>
+
+        <div
+          class="custom-grid"
+          id="interestOptions"
+        ></div>
+      </div>
+
+      <div>
+        <strong>Learning method</strong>
+
+        <div
+          class="custom-grid"
+          id="styleOptions"
+        ></div>
+      </div>
+
+      <button
+        class="primary-button"
+        onclick="saveCustomization()"
+      >
+        Save changes
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     LESSON MODAL
+===================================================== -->
+
+<div class="modal" id="lessonModal">
+
+  <div class="modal-card lesson-modal">
+
+    <button
+      class="modal-close"
+      onclick="closeLesson()"
+    >
+      ×
+    </button>
+
+    <span class="eyebrow">
+      PERSONALIZED LESSON
+    </span>
+
+    <h2 id="modalLessonTitle">
+      Understanding Motion
+    </h2>
+
+    <p id="modalLessonText">
+      Loading lesson...
+    </p>
+
+    <div
+      class="lesson-example"
+      id="lessonExample"
+    >
+      Example...
+    </div>
+
+    <button
+      class="primary-button"
+      onclick="completeLesson()"
+    >
+      Complete lesson
+      <span>✓</span>
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     BACKUP ID MODAL
+===================================================== -->
+
+<div class="modal" id="backupModal">
+
+  <div class="modal-card">
+
+    <button
+      class="modal-close"
+      onclick="closeBackupModal()"
+    >
+      ×
+    </button>
+
+    <span class="eyebrow">
+      ACCOUNT RECOVERY
+    </span>
+
+    <h2>
+      Your backup ID
+    </h2>
+
+    <p>
+      Keep this somewhere safe. It can be used
+      to recover your account.
+    </p>
+
+    <div
+      class="backup-code"
+      id="backupCode"
+    >
+      LNY-XXXX-XXXX
+    </div>
+
+    <button
+      class="secondary-button full"
+      onclick="copyBackupId()"
+    >
+      Copy backup ID
+    </button>
+
+  </div>
+
+</div>
+
+
+<div
+  class="toast"
+  id="toast"
+></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
